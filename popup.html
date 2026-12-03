@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Tokopedia &amp; Toco Dark Mode</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Dark Mode</h1>
+      <p class="subtitle">Tokopedia &amp; Toco</p>
+    </div>
+    <label class="switch" title="Aktifkan / matikan (Alt+Shift+D)">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section id="controls">
+    <div class="row">
+      <span class="row-title">Situs aktif</span>
+      <div class="sites">
+        <label class="site-chip">
+          <input type="checkbox" id="siteTokopedia" />
+          <span>Tokopedia</span>
+        </label>
+        <label class="site-chip">
+          <input type="checkbox" id="siteToco" />
+          <span>Toco</span>
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <label for="brightness">Kecerahan <output id="brightnessVal">100%</output></label>
+      <input type="range" id="brightness" min="50" max="150" step="5" />
+    </div>
+    <div class="row">
+      <label for="contrast">Kontras <output id="contrastVal">100%</output></label>
+      <input type="range" id="contrast" min="50" max="150" step="5" />
+    </div>
+    <button id="reset" type="button">Reset</button>
+  </section>
+
+  <footer>Pintasan: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/*
+ * Tokopedia & Toco Dark Mode
+ * Teknik: invert seluruh halaman, lalu invert balik media (gambar, video, dll)
+ * agar warna aslinya tidak berubah. Aktif hanya jika <html data-tkp-dark="on">.
+ */
+
+html[data-tkp-dark="on"] {
+  --tkp-brightness: 1;
+  --tkp-contrast: 1;
+  background-color: #fff !important; /* jadi hitam setelah di-invert */
+  color: #111; /* tetap gelap sebelum di-invert -> jadi terang setelah di-invert */
+  filter: invert(1) hue-rotate(180deg) brightness(var(--tkp-brightness)) contrast(var(--tkp-contrast)) !important;
+  color-scheme: light; /* cegah browser mengubah warna teks/input default jadi putih sebelum di-invert */
+}
+
+/* Media dikembalikan ke warna asli */
+html[data-tkp-dark="on"] img,
+html[data-tkp-dark="on"] picture,
+html[data-tkp-dark="on"] video,
+html[data-tkp-dark="on"] canvas,
+html[data-tkp-dark="on"] iframe,
+html[data-tkp-dark="on"] embed,
+html[data-tkp-dark="on"] object,
+html[data-tkp-dark="on"] svg image,
+html[data-tkp-dark="on"] [style*="background-image"],
+html[data-tkp-dark="on"] [style*="background: url"],
+html[data-tkp-dark="on"] [style*="background:url"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Hindari double-invert untuk gambar yang berada di dalam elemen ber-background-image */
+html[data-tkp-dark="on"] [style*="background-image"] img,
+html[data-tkp-dark="on"] [style*="background-image"] picture,
+html[data-tkp-dark="on"] [style*="background-image"] video,
+html[data-tkp-dark="on"] picture img,
+html[data-tkp-dark="on"] picture source {
+  filter: none !important;
+}
+
+/* Scrollbar gelap */
+html[data-tkp-dark="on"] ::-webkit-scrollbar {
+  background: #f0f0f0; /* terbalik -> gelap */
+}
+html[data-tkp-dark="on"] ::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 6px;
+}
+
+/* Hilangkan transisi saat toggle supaya tidak berkedip */
+html[data-tkp-dark="on"] body {
+  background-color: #fff;
+}
