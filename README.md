@@ -16,7 +16,7 @@ Ekstensi Chrome (Manifest V3) yang menambahkan dark mode ke **Tokopedia** dan **
 
 ### Dari file ZIP
 
-1. Unduh `dist/darkmode-tokopedia-toco-v1.1.0.zip`, lalu ekstrak.
+1. Unduh ZIP terbaru dari halaman [Releases](https://github.com/mgilank/darkmodemarketplace/releases/latest), lalu ekstrak.
 2. Buka `chrome://extensions`.
 3. Nyalakan **Developer mode** (pojok kanan atas).
 4. Klik **Load unpacked**, lalu pilih folder hasil ekstrak.
